@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { shopPaths } from "./collection-paths";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ProductGallery } from "./product-gallery";
 import {
@@ -36,7 +37,7 @@ function ReferenceCard({
   const itemStatus = item.status ?? craft.status;
   const onEtsy = item.salesChannel === "etsy" || (item.craft === "chanhua" && item.salesChannel !== "enquiry");
   return (
-    <article className="reference-card">
+    <article className={item.craft === "bamboo" ? "reference-card bamboo-reference-card" : "reference-card"}>
       <ProductGallery images={item.images} label={item.id + " · " + item.name} className="reference-card-image">
         <StatusTag status={itemStatus} />
       </ProductGallery>
@@ -66,7 +67,7 @@ function ReferenceCard({
           <Link href="/en/heritage/blue-peony-bag" className="reference-detail-link">
             View past collection <span aria-hidden="true">↗</span>
           </Link>
-        ) : onEtsy ? (
+        ) : itemStatus === "development" ? (<Link href="/en/heritage/bamboo" className="reference-detail-link">Explore development notes</Link>) : onEtsy ? (
           <a href={etsyShop} target="_blank" rel="noopener noreferrer" className="reference-detail-link">
             Browse Etsy shop <span aria-hidden="true">↗</span>
           </a>
@@ -84,6 +85,9 @@ function ReferenceCard({
 }
 
 export function CraftReferenceLibrary() {
+ const [section,setSection]=useState("all");
+ useEffect(()=>{const value=new URLSearchParams(window.location.search).get("section");if(shopPaths.some(p=>p[0]===value))setSection(value!);},[]);
+ function sectionOf(item:CatalogEntry){if(/bag/i.test(item.form+item.name))return "bags";if(item.craft==="chanhua"||item.craft==="ronghua")return "floral";if(/earring|necklace|bracelet|brooch/i.test(item.form))return "jewelry";if(/charm|pendant|sachet|plaque/i.test(item.form))return "charms";return "art";}
   const [searchText, setSearchText] = useState("");
   const [expandedCrafts, setExpandedCrafts] = useState<CraftId[]>([]);
   const [craftFilter, setCraftFilter] = useState<CraftFilter>("all");
@@ -96,7 +100,7 @@ export function CraftReferenceLibrary() {
     const craft = crafts.find((entry) => entry.id === item.craft);
     const haystack = [item.name, item.form, item.howToUse, item.consideration, craft?.label, craft?.subtitle, item.id]
       .join(" ").toLowerCase();
-    return (!query || haystack.includes(query))
+    return (section === "all" || sectionOf(item) === section) && (!query || haystack.includes(query))
       && (craftFilter === "all" || craftFilter === item.craft)
       && (useFilter === "all" || item.uses.includes(useFilter))
       && (statusFilter === "all" || (item.status ?? craft?.status) === statusFilter);
@@ -126,7 +130,7 @@ export function CraftReferenceLibrary() {
     "Requested delivery / event date:",
     "Destination:",
     "",
-    "I understand Available Now means I may enquire about sourcing a craft form, not guaranteed inventory of each photograph. Please confirm exact availability, price, quantity, materials and lead time before ordering.",
+    "I understand Available Now means I may enquire about sourcing a craft form, not guaranteed inventory of each photograph. Development references are not offered for sale and do not confirm a maker partnership. Please confirm exact availability, price, quantity, materials and lead time before ordering.",
     "",
     "Thank you.",
   ].join("\n");
@@ -142,9 +146,10 @@ export function CraftReferenceLibrary() {
               <p className="eyebrow">DISCOVER BY TECHNIQUE OR PURPOSE</p>
               <h2>Find the form that fits.</h2>
             </div>
-            <p>Filter by craft or use, explore practical details, and build a shortlist. Custom work is welcome across every craft, with possibilities confirmed with each maker.</p>
+            <p>Filter by craft or use, explore practical details, and build a shortlist. Existing collections and development references have different availability; sourcing and custom possibilities are confirmed with each maker.</p>
           </div>
-          <div className="reference-control-row">
+          <nav className="shop-form-filters" aria-label="Product families"><button type="button" aria-pressed={section==="all"} onClick={()=>setSection("all")}>All objects</button>{shopPaths.map(([id,title])=><button type="button" key={id} aria-pressed={section===id} onClick={()=>setSection(id)}>{title}</button>)}</nav>
+<div className="reference-control-row">
             <label htmlFor="reference-search" className="reference-search">Search examples
               <input
                 id="reference-search"
@@ -170,13 +175,13 @@ export function CraftReferenceLibrary() {
               <select id="reference-status" value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as StatusFilter)}>
                 <option value="all">All stages</option>
                 <option value="available">Available now · enquire</option>
-                <option value="past">Past collection</option>
+                <option value="past">Past collection</option><option value="development">In development · references</option>
               </select>
             </label>
             <button
               type="button"
               className="reference-reset"
-              onClick={() => { setSearchText(""); setCraftFilter("all"); setUseFilter("all"); setStatusFilter("all"); }}
+              onClick={() => { setSection("all"); setSearchText(""); setCraftFilter("all"); setUseFilter("all"); setStatusFilter("all"); }}
             >
               Clear filters
             </button>
@@ -221,7 +226,7 @@ export function CraftReferenceLibrary() {
                         Explore this craft <span aria-hidden="true">→</span>
                       </Link>
                       <Link href="/contact#international" className="reference-custom-link">
-                        <span aria-hidden="true">✦</span> Customization available · Enquire <span aria-hidden="true">→</span>
+                        <span aria-hidden="true">✦</span> {craft.status === "development" ? "Collection in development" : "Customization available · Enquire"} <span aria-hidden="true">→</span>
                       </Link>
                     </div>
                   </div>

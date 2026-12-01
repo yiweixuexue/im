@@ -29,6 +29,7 @@ const navByMarket: Record<Market, NavItem[]> = {
   en: [
     { label: "Home", href: "/" },
     { label: "Heritage Collection", href: "/en/heritage" },
+{ label: "Bamboo Edit", href: "/en/heritage/bamboo" },
     { label: "Makers", href: "/makers" },
     { label: "Gifts & Partnerships", href: "/en/partnerships" },
     { label: "Craft Journal", href: "/journal" },

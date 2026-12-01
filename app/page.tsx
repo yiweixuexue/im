@@ -1,3 +1,5 @@
+import { CollectionPaths } from "../components/collection-paths";
+import { bambooSelection,bambooChinese } from "../data/bamboo-selection";
 import Link from "next/link";
 import { PartnershipInvitation } from "../components/partnership-invitation";
 import { ProductCard } from "../components/product-card";
@@ -18,17 +20,17 @@ export default function Home() {
             <div className="gateway-panel-copy">
               <p>BESPOKE CLOTHING · CHINA</p>
               <h2>从你的生活出发<br />定制真正适合的衣服</h2>
-              <span className="gateway-action">进入中文站 <b aria-hidden="true">↗</b></span>
+              <span className="gateway-action">服装定制 <b aria-hidden="true">↗</b></span>
             </div>
           </Link>
 
           <Link className="gateway-panel gateway-en" href="/en/heritage">
-            <SiteImage src="/images/site/chanhua-making.webp" alt="Hands shaping a traditional wrapped silk flower" />
+            <SiteImage src="/images/site/bamboo/silver-bracelet.jpg" alt="Woven bamboo bracelet reference from Xiaokuan Bamboo Craft" />
             <span className="gateway-shade" aria-hidden="true" />
             <div className="gateway-panel-copy">
               <p>HERITAGE CRAFT · INTERNATIONAL</p>
-              <h2>Craft with a past.<br />A place in life today.</h2>
-              <span className="gateway-action">Enter international site <b aria-hidden="true">↗</b></span>
+              <h2>Contemporary craft.<br />Rooted in heritage.</h2>
+              <span className="gateway-action">Explore contemporary craft <b aria-hidden="true">↗</b></span>
             </div>
           </Link>
 
@@ -76,23 +78,15 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="featured-collection section-space">
+        <CollectionPaths />
+<section className="featured-collection section-space">
           <div className="shell">
             <SectionHeading
               eyebrow="THE IMARTISAN EDIT"
-              title="Tradition, translated into objects for now"
-              intro="Start with objects you can enjoy now. Explore the makers, techniques and ideas that give them depth."
+              title="A new perspective on natural materials"
+              intro="A bamboo-led selection, connected by fine lines and considered form. Bamboo images are original maker references from Xiaokuan Bamboo Craft; collaboration and availability remain to be confirmed."
             />
-            <div className="product-grid">
-              <ProductCard title="Tulip Wrapped-Flower Brooch" chinese="郁金香缠花胸针" craft="CHANHUA · THREAD-WRAPPED FLOWERS" image="/images/site/tulip-brooch.webp" href="/en/heritage/chanhua" status="available" />
-              <ProductCard title="Plum & Bluebird Velvet Flowers" chinese="喜上眉梢 · 扬州绒花花艺" craft="RONGHUA · FLORAL HOME ART" image="/images/site/ronghua/ronghua-home-vase.webp" href="/en/heritage/ronghua" status="available" />
-              <ProductCard title="Embroidered Lion Charm" chinese="汴绣醒狮挂件" craft="BIAN EMBROIDERY · ACCESSORIES" image="/images/site/lion-charm.webp" href="/en/heritage/lion-charm" status="available" />
-              <ProductCard title="Carved Blended-Incense Plaque" chinese="太和香堂 · 合香香牌" craft="HE XIANG · FRAGRANCE OBJECT" image="/images/site/incense/round-cloud.webp" href="/en/heritage/taihe-xiangtang" status="available" />
-              <ProductCard title="Olive Berry Hair Ornament" chinese="橄榄枝缠花发饰" craft="CHANHUA · HAIR ORNAMENT" image="/images/site/chanhua-worn.webp" href="/en/heritage/chanhua" status="available" />
-              <ProductCard title="Ginkgo Velvet-Flower Earrings" chinese="银杏绒花耳饰" craft="RONGHUA · WEARABLE FLORAL ART" image="/images/site/ronghua/collection/ginkgo-earrings.webp" href="/en/heritage/ronghua" status="available" />
-              <ProductCard title="Panda & Bamboo Lacquer Art" chinese="成都大漆 · 熊猫竹影墙饰" craft="CHENGDU LACQUER · WALL ART" image="/images/site/lacquer/panda-wall.webp" href="/en/heritage/chengdu-lacquerware" status="available" />
-              <ProductCard title="Peonies & Butterflies Embroidery" chinese="汴绣 · 牡丹蝴蝶装饰画" craft="BIAN EMBROIDERY · HOME ART" image="/images/site/uploads-20261027/peony-butterfly-picture.webp" href="/en/heritage/bian-embroidery" status="available" />
-            </div>
+            <div className="product-grid">{bambooSelection.slice(0,6).map(item=><ProductCard key={item.id} title={item.name} chinese={bambooChinese[item.id]} craft="BAMBOO & WOVEN ADORNMENTS" image={item.image} href="/en/heritage/bamboo" tag="DESIGN REFERENCE · IN DEVELOPMENT"/>)}<ProductCard title="Tulip Wrapped-Flower Brooch" chinese="郁金香缠花胸针" craft="SELECTED FLORAL ACCESSORIES" image="/images/site/tulip-brooch.webp" href="/en/heritage/chanhua" status="available"/><ProductCard title="Ginkgo Velvet-Flower Earrings" chinese="银杏绒花耳饰" craft="FLOWERS TO REMEMBER" image="/images/site/ronghua/collection/ginkgo-earrings.webp" href="/en/heritage/ronghua" status="available"/></div>
             <div className="collection-actions">
               <Link className="button button-ink" href="/en/heritage">
                 View the collection

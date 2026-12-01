@@ -1,3 +1,4 @@
+import {CollectionPaths} from "../../../components/collection-paths";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CraftReferenceLibrary } from "../../../components/craft-reference-library";
@@ -8,7 +9,7 @@ import { SiteFooter, SiteHeader } from "../../../components/site-shell";
 export const metadata: Metadata = {
   title: "Heritage Crafts & Product Library | ImArtisan",
   description:
-    "Explore Chanhua, Yangzhou Ronghua, blended incense, Chengdu lacquerware and Bian embroidery—including embroidered lion charms—by product form, practical use and care.",
+    "A bamboo-led edit of contemporary adornments alongside floral accessories, artisan bags and art objects. Explore development references, craft stories and care.",
 };
 
 const craftStories = [
@@ -26,7 +27,7 @@ const craftStories = [
     image: "/images/site/ronghua/ronghua-craft-hands.webp",
     alt: "Hands crafting a velvet flower",
     href: "/en/heritage/ronghua",
-    description: "A soft floral craft with potential to move from ceremonies to treasured home displays.",
+    description: "Flowers for weddings, graduations and celebrations, with a lasting place as keepsakes and home displays.",
   },
   {
     title: "He Xiang · Blended Incense",
@@ -62,9 +63,9 @@ export default function HeritageCollectionPage() {
         <section className="heritage-library-hero shell-wide" aria-labelledby="heritage-heading">
           <div className="heritage-library-hero-copy">
             <p className="eyebrow">IMARTISAN · HERITAGE COLLECTION</p>
-            <h1 id="heritage-heading">Discover what a craft can become.</h1>
+            <h1 id="heritage-heading">Contemporary craft, rooted in heritage.</h1>
             <p>
-              A living library of handmade objects—what they are, how to use them,
+              A bamboo-led perspective on contemporary adornment and meaningful objects—what they are, how to use them,
               what to consider, and the craft knowledge behind each form.
               Explore at your own pace, then select references to discuss with ImArtisan.
             </p>
@@ -80,10 +81,10 @@ export default function HeritageCollectionPage() {
               TRADITIONAL CRAFT · CONTEMPORARY LIFE · CUSTOMIZATION WELCOME
             </p>
           </div>
-          <div className="heritage-library-hero-images" aria-label="Three craft stories: a Chanhua tulip brooch, Ronghua plum blossom and bird arrangement, and a burning incense ritual">
-            <SiteImage src="/images/site/tulip-brooch.webp" alt="Red Chanhua tulip brooch with carefully wrapped petals on a pale background" />
-            <SiteImage src="/images/site/ronghua/ronghua-home-vase.webp" alt="Yangzhou Ronghua plum blossom and blue bird arrangement in a white vase, a joyful seasonal display" loading="lazy" />
-            <SiteImage src="/images/site/incense/incense-burning-ritual.webp" alt="A lit incense stick releasing swirling smoke in a serene tea setting" loading="lazy" />
+          <div className="heritage-library-hero-images" aria-label="Bamboo-led selection with a floral companion">
+            <SiteImage src="/images/site/bamboo/silver-bracelet.jpg" alt="Bamboo lattice bracelet reference by Xiaokuan Bamboo Craft" />
+            <SiteImage src="/images/site/bamboo/window-necklace.jpg" alt="Original bamboo garden-window necklace reference" loading="lazy" />
+            <SiteImage src="/images/site/tulip-brooch.webp" alt="Chanhua tulip brooch, a selected floral companion" loading="lazy" />
           </div>
         </section>
 
@@ -102,7 +103,7 @@ export default function HeritageCollectionPage() {
           </div>
         </section>
 
-        <div id="collection" className="heritage-primary-library">
+        <section className="shell bamboo-feature section-space"><p className="eyebrow">NEW DIRECTION · IN DEVELOPMENT</p><h2>Fine weaving. A modern point of view.</h2><p>Explore bamboo and woven adornments through original maker references from 小宽竹工. Collaboration and release details are not yet confirmed.</p><Link className="button button-ink" href="/en/heritage/bamboo">Explore bamboo &amp; woven adornments</Link></section><CollectionPaths/><div id="collection" className="heritage-primary-library">
           <CraftReferenceLibrary />
         </div>
 
@@ -120,7 +121,7 @@ export default function HeritageCollectionPage() {
               <p className="eyebrow">CUSTOMIZATION ACROSS EVERY CRAFT</p>
               <h2 id="heritage-custom-title">The right object starts with your idea.</h2>
               <p>
-                Every heritage craft in our collection is open to customization enquiries.
+                Our existing craft collections welcome customization enquiries. Bamboo references are a separate development selection; their release and maker collaboration are not yet confirmed.
                 Whether you are selecting a meaningful personal piece, developing an event gift,
                 or sourcing a distinctive retail collection, tell us what you have in mind.
               </p>
