@@ -1,7 +1,8 @@
+import { bambooSelection } from "./bamboo-selection";
 import type { ProductPhoto } from "../components/product-gallery";
 
-export type CraftId = "chanhua" | "ronghua" | "hexiang" | "lacquer" | "bian";
-export type CatalogStatus = "available" | "past";
+export type CraftId = "chanhua" | "ronghua" | "hexiang" | "lacquer" | "bian" | "bamboo";
+export type CatalogStatus = "available" | "past" | "development";
 export type UseId = "wear" | "ceremony" | "gift" | "home" | "ritual";
 
 export type CraftEntry = {
@@ -38,10 +39,12 @@ export const uses: { id: UseId; label: string }[] = [
 
 export const statusLabels: Record<CatalogStatus, string> = {
   available: "AVAILABLE NOW",
+  development: "DESIGN REFERENCE · IN DEVELOPMENT",
   past: "PAST COLLECTION",
 };
 
 export const crafts: CraftEntry[] = [
+ {id:"bamboo",label:"Bamboo & Woven Adornments",subtitle:"CONTEMPORARY WEAVING · MATERIAL & FORM",status:"development",href:"/en/heritage/bamboo",summary:"Selected references from 小宽竹工 (Xiaokuan Bamboo Craft). Collaboration and commercial availability are not yet confirmed. Original photographs and maker marks are retained; this is a development selection, not inventory."},
   { id: "chanhua", label: "Chanhua · Thread-Wrapped Flowers", subtitle: "CHANHUA · FLORAL ORNAMENTS", status: "available", href: "/en/heritage/chanhua", summary: "Thread-wrapped forms for hair, clothing and personal occasions. Individual designs and current stock are verified on Etsy." },
   { id: "ronghua", label: "Yangzhou Ronghua · Velvet Flowers", subtitle: "RONGHUA · VELVET FLOWERS", status: "available", href: "/en/heritage/ronghua", summary: "Soft, sculptural floral works for wearing, gifting and lasting display. Available by direct enquiry; pictured variants and pricing need confirmation." },
   { id: "hexiang", label: "He Xiang · Blended Incense", subtitle: "TAIHE XIANGTANG · KAIFENG", status: "available", href: "/en/heritage/taihe-xiangtang", summary: "Incense plaques, pendants, bracelets and gift forms available for direct sourcing enquiries. Confirm scent, materials, quantity and care for each selection." },
@@ -50,6 +53,7 @@ export const crafts: CraftEntry[] = [
 ];
 
 export const catalog: CatalogEntry[] = [
+ ...bambooSelection,
   {
     "id": "CH-01",
     "craft": "chanhua",
